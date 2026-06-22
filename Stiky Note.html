@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stiky Note</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+
+
+        }
+        inpu, button{
+            padding: 8px;
+            margin: 5px;
+
+        }
+
+        .note{
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            color: black
+            
+        }
+        .date{
+            font-size: 12px;
+            display: block;
+            margin-top: 5px;
+        }
+    
+        
+    
+    </style>
+</head>
+<body>
+    <h2>Color Note App</h2>
+    <input type="text" id="noteInput" placeholder="Write Note...">
+    <input type="color" name="" id="colorInput">
+    <button onclick="addNote()">Add Note</button>
+
+    <button onclick="clearAll()">Clear ALL</button>
+
+    <div id="notes"></div>
+
+
+
+    <script>
+        let noteDiv = document.getElementById("notes");
+
+
+            function addNote(){
+            
+
+        let text = document.getElementById("noteInput").value;
+        let color = document.getElementById("colorInput").value;
+
+
+        if(text === "") return;
+
+
+        let note = document.createElement("div");
+        note.classList.add("note");
+        note.style.backgroundColor = color;
+
+        let now = new Date();
+        let dateText = now.toLocaleString();
+
+        let content = document.createElement("span");
+        content.innerText = text;
+
+
+        let date = document.createElement("span");
+        date.innerText = "✔️" + dateText;
+
+        date.classList.add("date");
+
+
+        let editBtn = document.createElement("button");
+        editBtn.innerText = "Edit";
+
+        editBtn.onclick = function(){
+            let newText = prompt(
+                "Edit Your note", content.innerText
+            );
+
+
+            if(newText !== null  &&  newText !== ""){
+                content.innerText = newText;
+
+            }
+        };
+
+
+        let deletBtn = document.createElement("button");
+        deletBtn.innerText = "Delete";
+
+        deletBtn.onclick = function(){
+            note.remove();
+
+        };
+
+
+
+        note.appendChild(content);
+        note.appendChild(date);
+        note.appendChild(editBtn);
+        note.appendChild(deletBtn);
+
+
+
+        noteDiv.appendChild(note);
+
+
+        document.getElementById("noteInput").value = ""; 
+
+        
+
+            }
+
+
+function clearAll(){
+    noteDiv.innerHTML = "";
+
+}
+        
+        
+
+
+
+
+
+    </script>
+</body>
+</html>
